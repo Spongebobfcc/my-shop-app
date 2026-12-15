@@ -43,7 +43,7 @@ const openEdit = (product) => {
 }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f8faf9', fontFamily: "'Nunito', 'Segoe UI', sans-serif", color: '#1a2e22' }}>
+    <div style={{ minHeight: '100vh', backgroundImage: "url('/images/background-main.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', fontFamily: "'Nunito', 'Segoe UI', sans-serif", color: '#1a2e22' }}>
       <header style={{ background: 'orange', borderBottom: '1px solid #e8f0e9', position: 'sticky', top: 0, zIndex: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.1)', borderRadius: 10 }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '14px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
