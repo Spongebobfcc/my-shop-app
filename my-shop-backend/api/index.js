@@ -16,11 +16,23 @@ app.use(cors({
 app.use(express.json())
 app.use(express.urlencoded({extended: false}))
 
+const ADMIN_KEY = "sponge_admin_2024" // change this!
+
+// Middleware - blocks non-admins
+function requireAdmin(req, res, next) {
+  const key = req.headers['x-admin-key']
+  if (key !== ADMIN_KEY) {
+    return res.status(403).json({ error: "Admin only" })
+  }
+  next()
+}
+
 let product = []
 
 //ROUTES
 app.get('/' ,(req, res) =>{
 res.send("API is running..Shop Backend is LIVE!")
+console.log("API is running..Shop Backend is LIVE!")
 
 })
 
@@ -93,9 +105,10 @@ mongoose.connect("mongodb+srv://tenorbobyy_db_user:Africansmurfs.254@cluster0.c2
 .then(() => {
             console.log("Server seccessfully connected to database")
 
-           // app.listen(PORT, '0.0.0.0', () => {
-             // console.log("Server is listening on port 5000")
-        //})
+            //'0.0.0.0'
+            app.listen(PORT, () => {
+              console.log("Server is listening on port 5000")
+        })
 })
  
 
