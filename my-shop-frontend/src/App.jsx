@@ -75,7 +75,7 @@ const openEdit = (product) => {
       </header>
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 20px' }}>
-        <div style={{ backgroundImage: "url('/images/hero-header1.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', textAlign: 'center', maxWidth: '100%', borderRadius: '40px 0 35px 0', padding: '40px auto auto auto', margin: '0 auto 40px' }}>
+        <div style={{ backgroundImage: "url('/images/hero-header1.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', textAlign: 'center', maxWidth: '100%', borderRadius: '50px 0 45px 0', padding: '40px auto auto auto', margin: '0 auto 40px' }}>
           <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 36, color: 'green', fontStyle: 'italic', fontWeight: 900, lineHeight: 1.1, margin: '0 0 12px' }}>Fresh picks from the Coast.</h1>
           <p style={{ color: 'white', fontSize: 22, fontWeight: 700, lineHeight: 1.6, margin: '0 0 24px' }}>Taste the Tropics • Feel the Difference</p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
