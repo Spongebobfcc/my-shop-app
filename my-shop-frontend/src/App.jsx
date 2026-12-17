@@ -75,9 +75,9 @@ const openEdit = (product) => {
       </header>
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 20px' }}>
-        <div style={{ backgroundImage: "url('/images/hero-header1.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', textAlign: 'center', maxWidth: '100%', borderRadius: '50px 0 45px 0', padding: '40px auto auto auto', margin: '0 auto 40px' }}>
+        <div style={{ backgroundImage: "url('/images/hero-header1.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', textAlign: 'center', maxWidth: '100%', borderRadius: '50px 0 45px 0', padding: '50px auto auto auto', margin: '0 auto 40px' }}>
           <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 36, color: 'green', fontStyle: 'italic', fontWeight: 900, lineHeight: 1.1, margin: '0 0 12px' }}>Fresh picks from the Coast.</h1>
-          <p style={{ color: 'white', fontSize: 22, fontWeight: 700, lineHeight: 1.6, margin: '0 0 24px' }}>Taste the Tropics • Feel the Difference</p>
+          <p style={{ color: 'yellow', fontSize: 21, fontWeight: 900, lineHeight: 1.6, margin: '0 0 24px' }}>Taste the Tropics • Feel the Difference</p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button onClick={() => setShowProducts(!showProducts)} style={{ padding: '14px 28px', background: showProducts ? '#ff008302' : '#0a7', color: 'white', border: 'none', borderRadius: 100, cursor: 'pointer', fontSize: 14, fontWeight: 700 }}>{showProducts ? '✕ Hide Inventory' : '→ Show Inventory'}</button>
 
@@ -97,7 +97,7 @@ const openEdit = (product) => {
   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
 
   {/* CARD 1 - Mango Tango Smoothie */}
-<div style={{ background: 'white', borderRadius: 16, padding: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
+<div style={{ background: 'beige', borderRadius: 16, padding: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
   <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
     <img src="/images/card-mango.jpg" alt="Mango Tango Smoothie" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
   </div>
@@ -119,7 +119,7 @@ const openEdit = (product) => {
 </div>
 
 {/* CARD 2 - Coastal Coconut Bliss */}
-<div style={{ background: 'white', borderRadius: 16, padding: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
+<div style={{ background: 'beige', borderRadius: 16, padding: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
   <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
     <img src="/images/card-coconut.jpg" alt="Coastal Coconut Bliss" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
   </div>
@@ -141,7 +141,7 @@ const openEdit = (product) => {
 </div>
 
 {/* CARD 3 - Passion Power Juice */}
-<div style={{ background: 'white', borderRadius: 16, padding: 10,  boxShadow: '0 4px 12px rgba(10, 122, 66, 0.06)'}}>
+<div style={{ background: 'beige', borderRadius: 16, padding: 10,  boxShadow: '0 4px 12px rgba(10, 122, 66, 0.06)'}}>
   <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
     <img src="/images/card-passion.jpg" alt="Passion Power Juice" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
   </div>
@@ -163,7 +163,7 @@ const openEdit = (product) => {
 </div>
 
 {/* CARD 4 - Creamy Avocado Smoothie */}
-<div style={{ background: 'white', borderRadius: 16, padding: 10, boxShadow: '0 4px 12px rgba(10, 122, 66, 0.06)' }}>
+<div style={{ background: 'beige', borderRadius: 16, padding: 10, boxShadow: '0 4px 12px rgba(10, 122, 66, 0.06)' }}>
   <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
     <img src="/images/card-avocado.jpg" alt="Creamy Avocado Smoothie" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
   </div>
@@ -188,19 +188,22 @@ const openEdit = (product) => {
   
   </div>
    
-    {/* 2. WHY US */}
+   {/* 2. WHY US */}
+   <div>
     <h2 style={{ fontFamily: "'Poppins', sans-serif", color: '#0a7a42', fontSize: 25, fontWeight: 700}}>Why Shop With Mare Tropical?</h2>
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-      <div style={{ border: '1px solid #ddd', background: 'orange', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000}}>🌴<br/> Farm Fresh</b><p style={{color: 'black'}}>Locally sourced daily from coastal farms.</p></div>
-      <div style={{ border: '1px solid #ddd', background: 'orange', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000}}>🚚 <br/>Fast Delivery</b><p style={{color: 'black'}}>Delivered within 2hours in Mombasa.</p></div>
-      <div style={{ border: '1px solid #ddd', background: 'orange', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000}}>💰 <br/>Fair Prices</b><p style={{color: 'black'}}>Fresh quality at honest coastal prices.</p></div>      
-     <div><p style={{color: 'black'}}><span style={{background: 'orange', color: 'white', padding: 5, margin: 4, borderRadius: 20 }}><b>1</b></span>Browse & Select</p></div>
-     <div><p style={{color: 'black'}}><span style={{background: 'orange', color: 'white', padding: 5, margin: 4, borderRadius: 20 }}><b>2</b></span>Checkout & Pay</p></div>
-     <div><p style={{color: 'black'}}><span style={{background: 'orange', color: 'white', padding: 5, margin: 4, borderRadius: 20 }}><b>3</b></span>We Deliver to You</p></div>
+      <div style={{ border: '1px solid #ddd', background: 'orange', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000, color: 'beige'}}>🌴<br/> Farm Fresh</b><p style={{color: 'purple'}}>• Locally sourced daily from coastal farms.</p></div>
+      <div style={{ border: '1px solid #ddd', background: 'yellow', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000}}>🚚 <br/>Fast Delivery</b><p style={{color: 'purple'}}>• Delivered within 2hours in Mombasa.</p></div>
+      <div style={{ border: '1px solid #ddd', background: 'purple', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000, color: 'green'}}>💰 <br/>Fair Prices</b><p style={{color: 'orange'}}>• Fresh quality at honest coastal prices.</p></div>      
+     <div><p style={{color: 'black', fontWeight: 'blold'}}><span style={{background: 'orange', color: 'white', padding: 10, margin: 4, borderRadius: 40 }}><b>1</b></span>Browse & Select</p></div>
+     <div><p style={{color: 'black', fontWeight: 'blold'}}><span style={{background: 'orange', color: 'white', padding: 10, margin: 4, borderRadius: 40 }}><b>2</b></span>Checkout & Pay</p></div>
+     <div><p style={{color: 'black', fontWeight: 'blold'}}><span style={{background: 'orange', color: 'white', padding: 10, margin: 4, borderRadius: 40 }}><b>3</b></span>We Deliver to You</p></div>
 
     </div>
+  </div>
 
-    {/* 3. HOW IT WORKS */}
+   {/* 3. HOW IT WORKS */}
+  <div>
     <h2 style={{ fontFamily: "'Poppins', sans-serif", color: '#0a7a42', marginTop: 30 }}>How It Works</h2>
     <p style={{ lineHeight: 1.8 }}>
       <b>1.</b> Browse the shop below<br/>
@@ -208,8 +211,10 @@ const openEdit = (product) => {
       <b>3.</b> Checkout on WhatsApp / M-Pesa<br/>
       <b>4.</b> We deliver fresh smoothies to your door
     </p>
+  </div>
 
     {/* 4. ABOUT */}
+ <div>
     <h2 style={{ fontFamily: "'Poppins', sans-serif", color: '#0a7a42', marginTop: 30 }}>About Mare Tropical</h2>
     <p style={{ lineHeight: 1.7, color: '#444' }}>
     <b>
@@ -218,14 +223,40 @@ const openEdit = (product) => {
       vegetables and spices — every single day.
     </b>
     </p>
+  </div>
+
+  {/* 5. 10% OFFER */}
+ <div style={{display: 'flex', justifyContent: 'center'}}>
+  <div style={{background: 'green', color: 'white', width: '90%', textAlign: 'center', padding: '5px', borderRadius: '20px', fontWeight: 900}}>
+   <h2>GET 10% OFF your first order</h2>
+   <h3>Use code MARE10 at checkout • Valid for first-time customers</h3>
+  </div>
+ </div>
+  
+  {/* 6. CUSTOMER FEEDBACK */}
+  <div style={{background: 'beige'}}>
+   <h1 style={{fontWeight: 1000}}>Customers Love Us</h1>
+    <div style={{dispay: 'grid', gridTemplateColumn: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '26px', width: '100%'}}>
+     <div style={{background: '#f5d6a8', padding: '10px', marginBottom: '10px', borderRadius: '0 20px 35px 30px'}}>
+       <h3><b>"The Mango Tango is so fresh! Delivered cold and quick to Nyali. Best in town."</b></h3>
+       <p>Proudly local, sustainably sourced, made with love in Mombasa.</p>
+     </div>
+     <div style={{background: '#f5d6a8', padding: '10px', marginBottom: '10px', borderRadius: '0 20px 35px 30px'}}>
+       <h3><b>"The Mango Tango is so fresh! Delivered cold and quick to Nyali. Best in town."</b></h3>
+       <p>Proudly local, sustainably sourced, made with love in Mombasa.</p>
+     </div>
+   
+   </div>
+
+  </div>
 
     {/* 5. CONTACT / FOOTER */}
    <footer style={{position: 'sticky',
   bottom: 0,
   zIndex: 10,
   background: '#0a7a42',
-  borderRadius: '25px 25px 0 0',
-  padding: '12px 20px',
+  borderRadius: '35px 35px 0 0',
+  padding: 20,
   
   alignItems: 'center',
   boxShadow: '0 2px 10px rgba(0,0,0,0.1)'}}>
