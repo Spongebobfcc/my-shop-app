@@ -42,6 +42,15 @@ const openEdit = (product) => {
   setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50)
 }
 
+function Stars({ rating }) {
+  return (
+    <span className="stars">
+      {"★".repeat(rating)}
+      {"☆".repeat(5 - rating)}
+    </span>
+  );
+}
+
   return (
     <div style={{ minHeight: '100vh', backgroundImage: "url('/images/background-main.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', fontFamily: "'Nunito', 'Segoe UI', sans-serif", color: '#1a2e22' }}>
       <header style={{ background: 'orange', borderBottom: '1px solid #e8f0e9', position: 'sticky', top: 0, zIndex: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.1)', borderRadius: 10 }}>
@@ -183,7 +192,52 @@ const openEdit = (product) => {
     </button>
   </div>
 </div>
-  
+ 
+    <aside style={{
+      background: 'var(--card-bg)', 
+      borderRadius: '16px', 
+      padding: '20px', 
+      boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', 
+      height: 'fit-content', 
+    }}>
+      <h2>Current Order</h2>
+      <div style={{display: 'flex', 
+      justifyContent: 'space-between', 
+      alignItems: 'center', 
+      marginBottom: '12px', 
+      borderBottom: '1px', 
+      borderTop: '#eee', 
+      paddingBottom: '8px' }}>
+        <span>1x Tropical Mango Dream</span>
+        <strong>$6.50</strong>
+      </div>
+      <div style={{display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: '12px',
+      borderBottom: '1px',
+      borderTop: '#eee',
+      paddingBottom: '8px'}}>
+        <span>1x Super Acai Bowl</span>
+        <strong>$8.99</strong>
+      </div>
+      <hr style={{border: '0.5px solid #eee', margin: '16px 0'}}/>
+      <div style={{display: 'flex',  justifyContent: 'space-between',  fontSize: '1.2rem'}}>
+        <strong>Total:</strong>
+        <strong>$15.49</strong>
+      </div>
+      <button style={{
+      background: 'orange', 
+      color: 'white', 
+      border: 'none', 
+      padding: '8px 16px',
+      borderRadius: '20px',
+      cursor: 'pointer', 
+      fontWeight: 600, 
+      width: '100%', 
+      marginTop: '8px', 
+      marginTop: '20px',  padding: '12px' }}>Proceed to Checkout</button>
+    </aside>  
 
   
   </div>
@@ -240,10 +294,15 @@ const openEdit = (product) => {
      <div style={{background: '#f5d6a8', padding: '10px', marginBottom: '10px', borderRadius: '0 20px 35px 30px'}}>
        <h3><b>"The Mango Tango is so fresh! Delivered cold and quick to Nyali. Best in town."</b></h3>
        <p>Proudly local, sustainably sourced, made with love in Mombasa.</p>
+       <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+        <p>Asha M. --- Nyali, Mombasa</p>
+        <stars style={{ color: 'gold', letterSpacing: '2px' }} rating={4}/> 
+       </div>
      </div>
      <div style={{background: '#f5d6a8', padding: '10px', marginBottom: '10px', borderRadius: '0 20px 35px 30px'}}>
        <h3><b>"The Mango Tango is so fresh! Delivered cold and quick to Nyali. Best in town."</b></h3>
        <p>Proudly local, sustainably sourced, made with love in Mombasa.</p>
+
      </div>
    
    </div>
