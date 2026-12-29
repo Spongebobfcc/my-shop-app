@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import ProductList from './ProductList'
 import ProductForm from './ProductForm'
 import { AdminProvider, useAdmin } from './AdminContext'
@@ -12,6 +12,14 @@ function Shop() {
   const [showLogin, setShowLogin] = useState(false)
   const [password, setPassword] = useState('')
   const [loginError, setLoginError] = useState('')
+
+  const [cart, setCart] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    } catch {
+      return [];
+    }
+  });
 
   const handleLogin = (e) => {
     e.preventDefault()
@@ -41,6 +49,37 @@ const openEdit = (product) => {
   setShowProducts(true)
   setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50)
 }
+
+const products = [
+  { id: 1, name: "Mango Tango Smoothie", price: 350, desc: "Fresh mango, lime & passionfruit • 500ml", img: "/images/card-mango.jpg" },
+  { id: 2, name: "Coastal Coconut Bliss", price: 300, desc: "Coconut, pineapple & lime • 500ml", img: "/images/card-coconut.jpg" },
+  { id: 3, name: "Passion Power Juice", price: 250, desc: "Passion fruit, orange & ginger • 500ml", img: "/images/card-passion.jpg" },
+  { id: 4, name: "Creamy Avocado Smoothie", price: 350, desc: "Avocado, milk & honey • 500ml", img: "/images/card-avocado.jpg" },
+];
+
+function addToCart(product) {
+  setCart(prev => {
+    const existing = prev.find(item => item.id === product.id);
+
+    if (existing) {
+      return prev.map(item =>
+        item.id === product.id
+          ? { ...item, qty: item.qty + 1 }
+          : item
+      );
+    }
+
+    return [...prev, { ...product, qty: 1 }];
+  });
+};
+
+ useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
+
+function removeFromCart(id) {
+    setCart(prev => prev.filter(item => item.id !== id));
+ };
 
 function Stars({ rating }) {
   return (
@@ -103,96 +142,35 @@ function Stars({ rating }) {
  <div style={{ background: 'beige', padding: '16px 26px', marginTop: 15, maxWidth: '700vw', borderRadius: '20px' }}>
   <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 950, fontSize: 35, color: '#0a7a42', margin: '0 0 12px' }}>🔥 Best Sellers Today !</h2>
        
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
+ <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
 
-  {/* CARD 1 - Mango Tango Smoothie */}
-<div style={{ background: 'beige', borderRadius: 16, padding: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
-  <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
-    <img src="/images/card-mango.jpg" alt="Mango Tango Smoothie" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-  </div>
-  <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 800, fontSize: 18, marginTop: 10, color: '#1a2e1a' }}>
-    Mango Tango Smoothie
-  </div>
-  <div style={{ fontSize: 13, color: '#333', marginTop: 2 }}>
-    Fresh mango, lime & passionfruit • 500ml
-  </div>
-  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, gap: 10 }}>
-    <span style={{ fontWeight: 800, fontSize: 17, color: '#0a7a42' }}>Ksh 350</span>
-    <button
-      onClick={() => addToCart({ id: 1, name: 'Mango Tango Smoothie', price: 350 })}
-      style={{ background: '#0a7a42', color: 'white', border: 'none', padding: '10px 18px', borderRadius: 25, fontWeight: 700, fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, flex: 1, justifyContent: 'center', maxWidth: 190 }}
-    >
-      Add to Cart 🛒
-    </button>
-  </div>
-</div>
+{products.map(product => (
 
-{/* CARD 2 - Coastal Coconut Bliss */}
-<div style={{ background: 'beige', borderRadius: 16, padding: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
-  <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
-    <img src="/images/card-coconut.jpg" alt="Coastal Coconut Bliss" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-  </div>
-  <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 800, fontSize: 18, marginTop: 10, color: '#1a2e1a' }}>
-    Coastal Coconut Bliss
-  </div>
-  <div style={{ fontSize: 13, color: '#333', marginTop: 2 }}>
-    Coconut, pineapple & lime • 500ml
-  </div>
-  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, gap: 10 }}>
-    <span style={{ fontWeight: 800, fontSize: 17, color: '#0a7a42' }}>Ksh 300</span>
-    <button
-      onClick={() => addToCart({ id: 2, name: 'Coastal Coconut Bliss', price: 300 })}
-      style={{ background: '#0a7a42', color: 'white', border: 'none', padding: '10px 18px', borderRadius: 25, fontWeight: 700, fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, flex: 1, justifyContent: 'center', maxWidth: 190 }}
-    >
-      Add to Cart 🛒
-    </button>
-  </div>
-</div>
+ <div key={product.id} style={{ background: 'beige', borderRadius: 16, padding: 10, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
+      <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
+        <img src={product.img} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </div>
 
-{/* CARD 3 - Passion Power Juice */}
-<div style={{ background: 'beige', borderRadius: 16, padding: 10,  boxShadow: '0 4px 12px rgba(10, 122, 66, 0.06)'}}>
-  <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
-    <img src="/images/card-passion.jpg" alt="Passion Power Juice" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-  </div>
-  <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 800, fontSize: 18, marginTop: 10, color: '#1a2e1a' }}>
-    Passion Power Juice
-  </div>
-  <div style={{ fontSize: 13, color: '#333', marginTop: 2 }}>
-    Passionfruit, orange & ginger • 500ml
-  </div>
-  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, gap: 10 }}>
-    <span style={{ fontWeight: 800, fontSize: 17, color: '#0a7a42' }}>Ksh 250</span>
-    <button
-      onClick={() => addToCart({ id: 3, name: 'Passion Power Juice', price: 250 })}
-      style={{ background: '#0a7a42', color: 'white', border: 'none', padding: '10px 18px', borderRadius: 25, fontWeight: 700, fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, flex: 1, justifyContent: 'center', maxWidth: 190 }}
-    >
-      Add to Cart 🛒
-    </button>
-  </div>
-</div>
+      <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 800, fontSize: 18, marginTop: 10, color: '#1a2e1a' }}>
+        {product.name}
+      </div>
+      <div style={{ fontSize: 13, color: '#333', marginTop: 2 }}>
+        {product.desc}
+      </div>
 
-{/* CARD 4 - Creamy Avocado Smoothie */}
-<div style={{ background: 'beige', borderRadius: 16, padding: 10, boxShadow: '0 4px 12px rgba(10, 122, 66, 0.06)' }}>
-  <div style={{ borderRadius: 12, overflow: 'hidden', height: 180, background: '#f5f0e8' }}>
-    <img src="/images/card-avocado.jpg" alt="Creamy Avocado Smoothie" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-  </div>
-  <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 800, fontSize: 18, marginTop: 10, color: '#1a2e1a' }}>
-    Creamy Avocado Smoothie
-  </div>
-  <div style={{ fontSize: 13, color: '#333', marginTop: 2 }}>
-    Avocado, banana & honey • 500ml
-  </div>
-  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, gap: 10 }}>
-    <span style={{ fontWeight: 800, fontSize: 17, color: '#0a7a42' }}>Ksh 320</span>
-    <button
-      onClick={() => addToCart({ id: 4, name: 'Creamy Avocado Smoothie', price: 320 })}
-      style={{ background: '#0a7a42', color: 'white', border: 'none', padding: '10px 18px', borderRadius: 25, fontWeight: 700, fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, flex: 1, justifyContent: 'center', maxWidth: 190 }}
-    >
-      Add to Cart 🛒
-    </button>
-  </div>
-</div>
- 
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, gap: 10 }}>
+        <span style={{ fontWeight: 800, fontSize: 17, color: '#0a7a42' }}>
+          Ksh {product.price}
+        </span>
+        <button
+          onClick={() => addToCart(product)}
+          style={{ background: '#0a7a42', color: 'white', border: 'none', padding: '10px 18px', borderRadius: 25, fontWeight: 700, fontSize: 14 }}
+        >
+          Add to Cart 🛒
+        </button>
+      </div>
+    </div>
+))}
     <aside style={{
       background: 'var(--card-bg)', 
       borderRadius: '16px', 
@@ -238,7 +216,7 @@ function Stars({ rating }) {
       marginTop: '8px', 
       marginTop: '20px',  padding: '12px' }}>Proceed to Checkout</button>
     </aside>  
-
+  
   
   </div>
    
