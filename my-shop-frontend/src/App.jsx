@@ -81,6 +81,8 @@ function removeFromCart(id) {
     setCart(prev => prev.filter(item => item.id !== id));
  };
 
+const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
 function Stars({ rating }) {
   return (
     <span className="stars">
@@ -179,30 +181,29 @@ function Stars({ rating }) {
       height: 'fit-content', 
     }}>
       <h2>Current Order</h2>
-      <div style={{display: 'flex', 
+
+  {cart.length === 0? (
+       <p style={{color: 'grey'}}>Your Cart is Empty</p>
+    ):(
+    
+    cart.map(item => (
+      <div key={item.id} style={{display: 'flex', 
       justifyContent: 'space-between', 
       alignItems: 'center', 
       marginBottom: '12px', 
       borderBottom: '1px', 
       borderTop: '#eee', 
       paddingBottom: '8px' }}>
-        <span>1x Tropical Mango Dream</span>
-        <strong>$6.50</strong>
+        <span>{item.qty}×{item.name}</span>
+        <strong>{item.price * item.qty}</strong>
       </div>
-      <div style={{display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '12px',
-      borderBottom: '1px',
-      borderTop: '#eee',
-      paddingBottom: '8px'}}>
-        <span>1x Super Acai Bowl</span>
-        <strong>$8.99</strong>
-      </div>
+      
+      ))
+    )}
       <hr style={{border: '0.5px solid #eee', margin: '16px 0'}}/>
       <div style={{display: 'flex',  justifyContent: 'space-between',  fontSize: '1.2rem'}}>
         <strong>Total:</strong>
-        <strong>$15.49</strong>
+        <strong>Ksh {total}</strong>
       </div>
       <button style={{
       background: 'orange', 
