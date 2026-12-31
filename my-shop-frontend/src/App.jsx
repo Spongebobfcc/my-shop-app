@@ -125,11 +125,13 @@ function Stars({ rating }) {
       </header>
 
       <div style={{ maxWidth: 1300, margin: '0 auto' }}>
-        <div style={{ backgroundImage: "url('/images/hero-header1.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', textAlign: 'center', maxWidth: '100%', borderRadius: '65px 0 55px 0', padding: '35px 0',  margin: '15px' }}>
-          <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 36, color: 'green', fontStyle: 'italic', fontWeight: 900, lineHeight: 1.1, margin: '0 0 12px' }}>Fresh picks from the Coast.</h1>
-          <p style={{ color: 'yellow', fontSize: 21, fontWeight: 900, lineHeight: 1.6, margin: '0 0 24px' }}>Taste the Tropics • Feel the Difference</p>
+        <div style={{ backgroundImage: "url('/images/hero-header1.jpg')", backgroundSize: 'cover', filter: 'brightness: (0.77) sepia(0.5) saturate(1.8)', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', textAlign: 'center', maxWidth: '100%', borderRadius: '65px 0 55px 0', padding: '35px 0',  margin: '15px' }}>
+         <>
+          <h1 style={{ color: 'white', fontFamily: "'Poppins', sans-serif", fontSize: 38, fontStyle: 'italic', fontWeight: 900, lineHeight: 1.1, margin: '0 0 12px' }}>Fresh picks <span style={{color: '#d7dF23'}}>from the Coast.</span></h1>
+          <p style={{ color: 'white', fontSize: 21, fontWeight: 900, lineHeight: 1.6, margin: '0 0 24px' }}>Taste the Tropics • Feel the Difference</p>
+         </>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button onClick={() => setShowProducts(!showProducts)} style={{ padding: '14px 28px', background: showProducts ? '#ff008302' : '#0a7', color: 'white', border: 'none', borderRadius: 100, cursor: 'pointer', fontSize: 14, fontWeight: 700 }}>{showProducts ? '✕ Hide Inventory' : '→ Show Inventory'}</button>
+            <button onClick={() => setShowProducts(!showProducts)} style={{ padding: '14px 28px', background: showProducts ? '#ff008302' : '#0a7', color: 'white', border: 'none', borderRadius: 100, cursor: 'pointer', fontSize: 14, fontWeight: 700 }}>{showProducts ? '✕ Hide Inventory' : '→ Shop Inventory'}</button>
 
           </div>
           {!isAdmin && <p style={{ fontSize: 12, color: 'grey', marginTop: 12 }}>Browsing as client — read only. Admins can login to manage products.</p>}
@@ -142,9 +144,9 @@ function Stars({ rating }) {
 
        {/* BEST SELLERS - LIKE THE IMAGE */}
  <div style={{ background: 'beige', padding: '16px 26px', marginTop: 15, maxWidth: '700vw', borderRadius: '20px' }}>
-  <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 950, fontSize: 35, color: '#0a7a42', margin: '0 0 12px' }}>🔥 Best Sellers Today !</h2>
+  <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 950, fontSize: 35, color: '#0a7a42', margin: '0 0 12px' }}>🔥 Top 4 Best Sellers Today !</h2>
        
- <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
+ <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
 
 {products.map(product => (
 
@@ -224,10 +226,13 @@ function Stars({ rating }) {
    {/* 2. WHY US */}
    <div>
     <h2 style={{ fontFamily: "'Poppins', sans-serif", color: '#0a7a42', fontSize: 25, fontWeight: 700}}>Why Shop With Mare Tropical?</h2>
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 15 }}>
-      <div style={{ border: '1px solid #ddd', background: 'orange', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000, color: 'beige'}}>🌴<br/> Farm Fresh</b><p style={{color: 'purple'}}>• Locally sourced daily from coastal farms.</p></div>
-      <div style={{ border: '1px solid #ddd', background: 'yellow', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000}}>🚚 <br/>Fast Delivery</b><p style={{color: 'purple'}}>• Delivered within 2hours in Mombasa.</p></div>
-      <div style={{ border: '1px solid #ddd', background: 'purple', padding: 14, textAlign: 'center', borderRadius: 10 }}><b style={{ fontSize: 20, fontWeight: 1000, color: 'green'}}>💰 <br/>Fair Prices</b><p style={{color: 'orange'}}>• Fresh quality at honest coastal prices.</p></div>      
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '15px' }}>
+      <div style={{ border: '1px solid #ddd', backgroundImage: "url('/images/background-1a.jpg')", backgroundSize: 'cover',
+         backgroundPosition: 'center', aspectRatio: '3 / 2', width: '100%', minWidth: 0,  boxSizing: 'border-box', overflow: 'hidden',  borderRadius: '14px', padding: 14, textAlign: 'center' }}><b style={{ fontSize: 20, fontWeight: 1000, color: 'beige'}}>🌴<br/> Farm Fresh</b><p style={{color: 'purple'}}>• Locally sourced daily from coastal farms.</p></div>
+      <div style={{ border: '1px solid #ddd', backgroundImage: "url('/images/background-1b.jpg')", backgroundSize: 'cover',
+         backgroundPosition: 'center', aspectRatio: '3 / 2', width: '100%', minWidth: 0,  boxSizing: 'border-box', overflow: 'hidden', borderRadius: '14px', padding: 14, textAlign: 'center' }}><b style={{ fontSize: 20, fontWeight: 1000}}>🚚 <br/>Fast Delivery</b><p style={{color: 'purple'}}>• Delivered within 2hours in Mombasa.</p></div>
+      <div style={{ border: '1px solid #ddd', backgroundImage: "url('/images/background-1c.jpg')", backgroundSize: 'cover',
+         backgroundPosition: 'center', aspectRatio: '3 / 2', width: '100%', minWidth: 0,  boxSizing: 'border-box', overflow: 'hidden', borderRadius: '14px', padding: 14, textAlign: 'center' }}><b style={{ fontSize: 20, fontWeight: 1000, color: 'green'}}>💰 <br/>Fair Prices</b><p style={{color: 'orange'}}>• Fresh quality at honest coastal prices.</p></div>      
      <div><p style={{color: 'black', fontWeight: 'blold'}}><span style={{background: 'orange', color: 'white', padding: 10, margin: 4, borderRadius: 40 }}><b>1</b></span>Browse & Select</p></div>
      <div><p style={{color: 'black', fontWeight: 'blold'}}><span style={{background: 'orange', color: 'white', padding: 10, margin: 4, borderRadius: 40 }}><b>2</b></span>Checkout & Pay</p></div>
      <div><p style={{color: 'black', fontWeight: 'blold'}}><span style={{background: 'orange', color: 'white', padding: 10, margin: 4, borderRadius: 40 }}><b>3</b></span>We Deliver to You</p></div>
@@ -260,7 +265,8 @@ function Stars({ rating }) {
 
   {/* 5. 10% OFFER */}
  <div style={{display: 'flex', justifyContent: 'center'}}>
-  <div style={{background: 'green', color: 'white', width: '90%', textAlign: 'center', padding: '5px', borderRadius: '20px', fontWeight: 900}}>
+  <div style={{backgroundImage: "url('/images/background-2.jpg')", backgroundSize: 'cover',
+         backgroundPosition: 'center',  boxSizing: 'border-box', overflow: 'hidden', color: 'white', width: '90%', textAlign: 'center', padding: '5px', borderRadius: '20px', fontWeight: 900}}>
    <h2>GET 10% OFF your first order</h2>
    <h3>Use code MARE10 at checkout • Valid for first-time customers</h3>
   </div>
